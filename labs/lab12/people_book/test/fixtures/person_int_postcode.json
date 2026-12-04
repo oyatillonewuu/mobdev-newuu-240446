@@ -1,0 +1,56 @@
+{
+  "gender": "male",
+  "name": {
+    "title": "Mr",
+    "first": "Douglas",
+    "last": "Cruz"
+  },
+  "location": {
+    "street": {
+      "number": 3167,
+      "name": "W 6th St"
+    },
+    "city": "San Jose",
+    "state": "Colorado",
+    "country": "United States",
+    "postcode": 20672,
+    "coordinates": {
+      "latitude": "87.3217",
+      "longitude": "-113.9607"
+    },
+    "timezone": {
+      "offset": "+10:00",
+      "description": "Eastern Australia, Guam, Vladivostok"
+    }
+  },
+  "email": "douglas.cruz@example.com",
+  "login": {
+    "uuid": "42f5dc11-3943-49d6-8f79-581949b5c22f",
+    "username": "heavylion417",
+    "password": "windows1",
+    "salt": "nLrmKZAX",
+    "md5": "dd55f917bd01015685f602e3ba0ca8ea",
+    "sha1": "12c51e65385f19a281df9326d8603bbf57bae7d3",
+    "sha256": "b63255f787f6d71e8f9aec2d36ba8244f87e05f8de27ecf859cfde66cd7b14fe"
+  },
+  "dob": {
+    "date": "1974-12-25T11:12:23.781Z",
+    "age": 51
+  },
+  "registered": {
+    "date": "2003-12-09T20:20:52.679Z",
+    "age": 22
+  },
+  "phone": "(466) 471-1955",
+  "cell": "(538) 314-7265",
+  "id": {
+    "name": "SSN",
+    "value": "240-62-2170"
+  },
+  "picture": {
+    "large": "https://randomuser.me/api/portraits/men/58.jpg",
+    "medium": "https://randomuser.me/api/portraits/med/men/58.jpg",
+    "thumbnail": "https://randomuser.me/api/portraits/thumb/men/58.jpg"
+  },
+  "nat": "US"
+}
