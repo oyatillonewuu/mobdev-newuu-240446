@@ -26,9 +26,9 @@ void main() {
 
       expect(parsedPeoplePage.people.length, equals(3));
       for (final person in parsedPeoplePage.people) {
-        expect(person.postcode.runtimeType, TypeMatcher<String>);
-        expect(person.latitude.runtimeType, TypeMatcher<String>);
-        expect(person.longitude.runtimeType, TypeMatcher<String>);
+        expect(person.postcode.runtimeType, equals(String));
+        expect(person.latitude.runtimeType, equals(double));
+        expect(person.longitude.runtimeType, equals(double));
       }
     },
   );
