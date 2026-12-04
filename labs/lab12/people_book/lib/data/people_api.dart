@@ -15,7 +15,7 @@ class ApiException implements Exception {
 class PeopleApi {
   PeopleApi({http.Client? client, Duration? timeout})
     : _client = client ?? http.Client(),
-      _timeout = timeout ?? Duration(seconds: 5);
+      _timeout = timeout ?? Duration(seconds: 10);
   final http.Client _client;
   final Duration _timeout;
 
