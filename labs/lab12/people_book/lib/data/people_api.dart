@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -12,8 +13,12 @@ class ApiException implements Exception {
 }
 
 class PeopleApi {
-  PeopleApi({http.Client? client}) : _client = client ?? http.Client();
+  PeopleApi({http.Client? client, Duration? timeout})
+    : _client = client ?? http.Client(),
+      _timeout = timeout ?? Duration(seconds: 5);
   final http.Client _client;
+  final Duration _timeout;
+
   static const _host = 'randomuser.me';
   static const _fields = 'name,location,email,login,dob,phone,id,picture,nat';
   Future<PeoplePage> getPeople({
@@ -33,15 +38,36 @@ class PeopleApi {
   }
 
   Future<Map<String, dynamic>> _get(Uri uri) async {
-    final response = await _client.get(uri);
+    final http.Response response;
+
+    try {
+      response = await _client.get(uri).timeout(_timeout);
+    } on TimeoutException {
+      throw ApiException("Server couldn't answer within expected time window.");
+    } on http.ClientException {
+      throw ApiException(
+        "Something went wrong in asking the server for response. Please, check your internet connection or try again later.",
+      );
+    }
+
     if (response.statusCode != 200) {
       throw ApiException('Server answered ${response.statusCode}');
     }
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-    if (json['error'] case final String message) {
-      // 6.
-      throw ApiException(message);
+
+    final Map<String, dynamic> json;
+
+    try {
+      json = jsonDecode(response.body) as Map<String, dynamic>;
+      if (json['error'] case final String message) {
+        // 6.
+        throw ApiException(message);
+      }
+    } on FormatException {
+      throw ApiException(
+        "Server answered with invalid response. Please, try again later.",
+      );
     }
+
     return json;
   }
 }
