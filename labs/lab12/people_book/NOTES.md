@@ -152,3 +152,27 @@ on:
    never runs of data. Thus, total is infinite.
    It means load button is always pressable.
 ```
+
+# Part 2
+
+```
+1. coordinates.latitude arrives as "-69.8246" . What happens 
+    with as double ? What is the right call?
+
+  ❯ dart run bin/playgroud.dart
+  Running build hooks...
+  Unhandled exception:
+  type 'String' is not a subtype of type 'double' in type cast
+  #0      main (file:///home/loga4m/space/uni/mobdev-newuu-240446/labs/lab12/people_book/bin/playgroud.dart:5:24)
+  #1      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart:313:19)
+  #2      _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:192:12)
+
+Answer is clear as to what happens. Since the schema shows
+that lat/ltd arrive in string, we use `double.parse(value)`
+
+2. The response also contains login.password and its hashes. 
+   Your model ignores them. Why is ignoring every key you do
+   not need the right default?
+
+   Ignoring makes the code clean, clear, and unbloated.
+```
