@@ -12,7 +12,7 @@ class PeoplePage {
   final int page;
 
   factory PeoplePage.fromJson(Map<String, dynamic> json) {
-    final results = json["results"] as List<Map<String, dynamic>>;
+    final results = (json["results"] as List).cast<Map<String, dynamic>>();
     final info = json["info"] as Map<String, dynamic>;
     return PeoplePage(
       people: results.map((personJson) => Person.fromJson(personJson)).toList(),
