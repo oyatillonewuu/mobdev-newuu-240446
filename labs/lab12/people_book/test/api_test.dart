@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
@@ -10,7 +11,9 @@ void main() {
     final MockClient client = MockClient((req) {
       return Future(
         () => Response(
-          headers: {"Content-Type": "application/json"},
+          headers: {
+            HttpHeaders.contentTypeHeader: "application/json; charset=utf-8",
+          },
           jsonEncode({"error": "down"}),
           200,
         ),

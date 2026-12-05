@@ -1,4 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:bloc/bloc.dart';
 import 'package:people_book/data/people_api.dart';
 import 'package:people_book/models/person.dart';
 
