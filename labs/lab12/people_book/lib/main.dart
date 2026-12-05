@@ -2,6 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:people_book/apps.dart';
+import 'package:people_book/data/settings_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Observer extends BlocObserver {
   @override
@@ -13,11 +15,15 @@ class Observer extends BlocObserver {
   }
 }
 
-void main() {
+void main() async {
   Bloc.observer = Observer();
+
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+
   runApp(
     MaterialApp(
-      home: const PeopleApp(),
+      home: PeopleBookApp(settings: SettingsStore(prefs)),
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         //  Copy-pasted from far-previous lab; enables pull-to-refresh on linux
         dragDevices: PointerDeviceKind.values.toSet(),
