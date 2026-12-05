@@ -77,4 +77,17 @@ class PeopleCubit extends Cubit<PeopleState> {
       }
     }
   }
+
+  Future<void> refresh() async {
+    emit(PeopleLoading());
+
+    try {
+      final String newSeed = DateTime.now().millisecondsSinceEpoch.toString();
+      final page = await _api.getPeople(seed: newSeed);
+      if (isClosed) return;
+      emit(PeopleLoaded(page.people, seed: page.seed, page: page.page));
+    } on ApiException catch (e) {
+      if (!isClosed) emit(PeopleError(e.message));
+    }
+  }
 }

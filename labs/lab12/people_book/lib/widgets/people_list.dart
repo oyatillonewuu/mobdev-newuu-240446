@@ -17,7 +17,7 @@ class PeopleListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: 30.0,
+      spacing: 20.0,
       children: [
         Expanded(
           child: ListView(
@@ -29,7 +29,7 @@ class PeopleListWidget extends StatelessWidget {
           onPressed: (isLoadingMore) ? null : onLoadMore,
           child: Text("Load more (${people.length} shown)"),
         ),
-        SizedBox(height: 3.0),
+        SizedBox(height: 1.0),
       ],
     );
   }

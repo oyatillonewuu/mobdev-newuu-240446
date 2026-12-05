@@ -41,10 +41,15 @@ class PeopleScreen extends StatelessWidget {
         builder: (context, state) => switch (state) {
           PeopleLoading() => const Center(child: CircularProgressIndicator()),
           PeopleLoaded(:final people) => Center(
-            child: PeopleListWidget(
-              people,
-              onLoadMore: context.read<PeopleCubit>().loadMore,
-              isLoadingMore: state.loadingMore,
+            child: RefreshIndicator(
+              onRefresh: () async {
+                await context.read<PeopleCubit>().refresh();
+              },
+              child: PeopleListWidget(
+                people,
+                onLoadMore: context.read<PeopleCubit>().loadMore,
+                isLoadingMore: state.loadingMore,
+              ),
             ),
           ),
           PeopleError(:final message) => Center(
