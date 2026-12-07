@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:people_book/apps.dart';
 import 'package:people_book/cubit/people_cubit.dart';
+import 'package:people_book/data/settings_store.dart';
 import 'package:people_book/screens/favourites_screen.dart';
-import 'package:people_book/screens/settings_screen.dart';
 import 'package:people_book/widgets/load_error.dart';
 import 'package:people_book/widgets/people_list.dart';
 
 class PeopleScreen extends StatelessWidget {
-  const PeopleScreen({super.key});
+  const PeopleScreen(this.store, {super.key});
+
+  final SettingsStore store;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,7 @@ class PeopleScreen extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                MaterialPageRoute(builder: (context) => SettingsApp(store)),
               );
             },
           ),

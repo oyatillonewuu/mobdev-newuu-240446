@@ -28,6 +28,11 @@ void main() async {
         //  Copy-pasted from far-previous lab; enables pull-to-refresh on linux
         dragDevices: PointerDeviceKind.values.toSet(),
       ),
+      theme: ThemeData(brightness: Brightness.light),
+      darkTheme: ThemeData(brightness: Brightness.dark),
+      themeMode: (SettingsStore(prefs).darkMode)
+          ? ThemeMode.dark
+          : ThemeMode.light,
       debugShowCheckedModeBanner: false,
     ),
   );
